@@ -8,7 +8,7 @@ namespace CopilotBuddy.Host
 	/// </summary>
 	public static class Program
 	{
-		public const string Version = "1.6.7.6";
+		public const string Version = "1.6.7.7";
 
 		[STAThread]
 		public static int Main(string[] args)

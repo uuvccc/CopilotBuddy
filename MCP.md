@@ -41,7 +41,7 @@ MCP 客户端  ──stdio(JSON-RPC)──▶  CopilotBuddy.exe mcp  ──命�
 {"jsonrpc":"2.0","id":1,"result":{
   "protocolVersion":"2025-06-18",
   "capabilities":{"tools":{"listChanged":false}},
-  "serverInfo":{"name":"copilotbuddy","version":"1.6.7.6"},
+  "serverInfo":{"name":"copilotbuddy","version":"1.6.7.7"},
   "instructions":"CopilotBuddy 控制 WoW 3.3.5a 客户端。先用 cb_status 查看是否附着与当前 Bot，再用 cb_select_bot / cb_start / cb_stop 控制运行；cb_lua 可直接执行游戏内 Lua 做精细操作。宿主需以管理员权限运行，且 WoW 已登录。"
 }}
 ```
