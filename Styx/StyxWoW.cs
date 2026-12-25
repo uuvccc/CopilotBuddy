@@ -181,7 +181,9 @@ namespace Styx
             {
                 if (_overlayManager == null)
                 {
-                    _overlayManager = new OverlayManager(ObjectManager.WoWProcess, null, System.Windows.Application.Current.Dispatcher);
+                    // Headless hosts have no WPF Application: fall back to the calling thread dispatcher.
+                    _overlayManager = new OverlayManager(ObjectManager.WoWProcess, null,
+                        System.Windows.Application.Current?.Dispatcher ?? System.Windows.Threading.Dispatcher.CurrentDispatcher);
                     _overlayManager.Activate();
                     if (!_overlayManager.IsDesktopCompositionEnabled)
                     {

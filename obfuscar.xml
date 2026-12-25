@@ -27,13 +27,12 @@
   <Module file="$(InPath)\CopilotBuddy.dll">
 
     <!--
-      UI namespace : protégé entièrement.
-      WPF XAML compilé en BAML référence les types par nom complet à l'exécution.
-      RenameProperties/Events = false couvre les bindings, mais des helpers
-      internes dans ce namespace pourraient être référencés par des ResourceDictionary
-      ou des convertisseurs de valeur. Skip total pour éviter tout crash BAML.
+      Host namespace : protégé entièrement.
+      Les classes ControlRequest / ControlResponse sont sérialisées en JSON
+      (System.Text.Json, politique camelCase) : renommer les propriétés
+      casserait le protocole CLI / HTTP / MCP.
     -->
-    <SkipNamespace name="CopilotBuddy.UI" />
+    <SkipNamespace name="CopilotBuddy.Host" />
 
     <!--
       NativeMethods est une classe 'internal' — non couverte par KeepPublicApi.
